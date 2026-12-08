@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" role="img" aria-labelledby="title">
+  <title id="title">Estrella azul de canciones favoritas</title>
+  <defs>
+    <radialGradient id="night" cx="50%" cy="48%" r="72%">
+      <stop offset="0" stop-color="#061b55"/>
+      <stop offset=".58" stop-color="#020a2b"/>
+      <stop offset="1" stop-color="#01020c"/>
+    </radialGradient>
+    <radialGradient id="star" cx="50%" cy="38%" r="66%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".72" stop-color="#f5fbff"/>
+      <stop offset="1" stop-color="#cceaff"/>
+    </radialGradient>
+    <filter id="blue-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="34" result="blur-large"/>
+      <feFlood flood-color="#087bff" flood-opacity=".95" result="blue"/>
+      <feComposite in="blue" in2="blur-large" operator="in" result="glow-large"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur-small"/>
+      <feFlood flood-color="#35a2ff" flood-opacity="1" result="cyan"/>
+      <feComposite in="cyan" in2="blur-small" operator="in" result="glow-small"/>
+      <feMerge>
+        <feMergeNode in="glow-large"/>
+        <feMergeNode in="glow-small"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="768" height="768" fill="url(#night)"/>
+  <path d="M384 174 440 295 581 315 478 406 509 548 384 476 255 548 286 406 183 315 324 295Z" fill="url(#star)" filter="url(#blue-glow)"/>
+</svg>

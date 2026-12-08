@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>T-Music</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <!-- OVERLAY DE REGISTRO / LOGIN -->
+    <div class="register-overlay" id="register-modal">
+        <div class="register-card">
+            <h2>Bienvenido a T-Music Hub</h2>
+            <p>Ingresa tus datos para continuar</p>
+
+            <form action="#app-content">
+                <div class="form-group">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" placeholder="Tu usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <a href="#app-content" class="btn-primary btn-block">ENTRAR</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA APLICACIÓN -->
+    <div class="app-container" id="app-content">
+
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+            <div class="brand-container">
+                <img src="logo.png" alt="T-Music" class="logo-img">
+                <span class="brand-name"></span>
+            </div>
+
+            <div class="sidebar-menu" id="sidebar-menu">
+                <section class="playlists-sidebar" id="playlists-sidebar" aria-label="Playlists">
+                    <div class="playlists-heading">
+                        <h2 class="section-title">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h3v3H4zm6 0h3v3h-3zm6 0h3v3h-3zM4 10h3v3H4zm6 0h3v3h-3zm6 0h3v3h-3zM4 16h3v3H4zm6 0h3v3h-3zm6 0h3v3h-3z"/><path d="M14 15v5.2a2.3 2.3 0 1 1-1.5-2.16V13h5v4.2a2.3 2.3 0 1 1-1.5-2.16V15z"/></svg>
+                            Playlists
+                        </h2>
+                        <div class="playlist-heading-actions">
+                            <button class="playlist-action-btn" id="add-playlist-btn" type="button" aria-label="Crear playlist" title="Crear playlist">+</button>
+                            <button class="playlist-action-btn collapse-playlists-btn" id="collapse-playlists-btn" type="button" aria-label="Contraer playlists" aria-expanded="true" aria-controls="playlist-browser-content">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="playlist-browser-content" id="playlist-browser-content">
+                        <nav class="playlist-shortcuts" aria-label="Accesos a playlists">
+                            <button class="playlist-shortcut is-active" id="show-all-playlists-btn" type="button">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                                <span>Todas las playlists</span>
+                            </button>
+                        </nav>
+
+                        <section class="favorite-playlist" aria-label="Playlist de canciones favoritas">
+                            <button class="playlist-shortcut favorite-playlist-toggle" id="favorite-playlist-toggle" type="button">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.37 5.93.86-4.29 4.18 1.01 5.91L12 17.03l-5.3 2.79 1.01-5.91-4.29-4.18 5.93-.86z"/></svg>
+                                <span>Canciones favoritas</span>
+                                <span class="favorite-count" id="favorite-count">0</span>
+                            </button>
+                        </section>
+
+                        <details class="playlist-group" open>
+                            <summary class="playlist-group-heading">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 6.5h7l2 2h8v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+                                <span>Tus playlists</span>
+                                <svg class="playlist-group-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+                            </summary>
+                            <div class="playlists-list" id="playlists-list">
+                                <button class="playlist-item" type="button" data-playlist-name="Mi Playlist">
+                                    <img src="imgs_principales/playlist1.jpg" alt="">
+                                    <span class="playlist-info"><span class="playlist-name">Mi Playlist</span></span>
+                                </button>
+                                <button class="playlist-item" type="button" data-playlist-name="Salsa">
+                                    <img src="imgs_principales/Salsa.jpg" alt="">
+                                    <span class="playlist-info"><span class="playlist-name">Salsa</span></span>
+                                </button>
+                                <button class="playlist-item" type="button" data-playlist-name="Hight_Playlist">
+                                    <img src="imgs_principales/Happy.jpg" alt="">
+                                    <span class="playlist-info"><span class="playlist-name">Hight_Playlist</span></span>
+                                </button>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- Hero Banner -->
+            <section class="hero-banner">
+                <div class="banner-content">
+                    <span class="badge">TENDENCIA!</span>
+                    <h1>QUE VAS A ESCUCHAR HOY?</h1>
+                    <p>Podemos ayudarte a decidir. Presiona en ‘Explorar'</p>
+                    <div class="banner-actions">
+                        <button class="btn-primary" id="explore-btn" type="button">EXPLORAR</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Sección 1: Recomendados -->
+            <section class="music-section">
+                <div class="section-header">
+                    <h2>Recomendados</h2>
+                    <a href="#" class="show-all">Mostrar todo</a>
+                </div>
+                
+                <div class="cards-grid recommendations-grid">
+
+                    <!-- Card 1 -->
+                    <div class="music-card" data-track-index="0">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/re.png" alt="santa no eREs">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">santa no eREs</h3>
+                        <p class="card-subtitle">Remers, Alejo</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="music-card" data-track-index="1">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/ELLA.avif" alt="ELLAELLA">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">ELLAELLA</h3>
+                        <p class="card-subtitle">SAIKO, Zion, Yapi</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="music-card" data-track-index="2">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/ale.jpg" alt="NOCHES DE MAS">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">NOCHES DE MAS</h3>
+                        <p class="card-subtitle">Alejo</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="music-card" data-track-index="3">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/kid.jpg" alt="Celosa">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">Celosa</h3>
+                        <p class="card-subtitle">Kidd Voodoo</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="music-card" data-track-index="4">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/re.png" alt="terminamos & REpito">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">terminamos & REpito</h3>
+                        <p class="card-subtitle">Remers, Jay Wheeler</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="music-card" data-track-index="5">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/OMAKASE.jpg" alt="LA CIUDAD NUNCA DUERME*">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">BIMEL</h3>
+                        <p class="card-subtitle">Alvaro Diaz</p>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="music-card" data-track-index="6">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/PSMNE.jpg" alt="POR SI MAÑANA NO ESTOY">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">POR SI MAÑANA NO ESTOY</h3>
+                        <p class="card-subtitle">Omar Courtz</p>
+                    </div>
+
+                    <!-- Card 8 -->
+
+                    <div class="music-card" data-track-index="7">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/LM2.jpg" alt="CON ÉL">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">CON ÉL</h3>
+                        <p class="card-subtitle">Myke Towers</p>
+                    </div>
+                    
+                    <!-- Card 9 -->
+                    <div class="music-card" data-track-index="8">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/ADL.png" alt="HIDE PURPLE RAIN V6.wav">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">HIDE PURPLE RAIN V6.wav</h3>
+                        <p class="card-subtitle">Eladio Carrion</p>
+                    </div>
+
+                    <!-- Card 10 -->
+
+                    <div class="music-card" data-track-index="9">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/YHLQMDLG.jpg" alt="LA SANTA">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">LA SANTA</h3>
+                        <p class="card-subtitle">Bad Bunny, Daddy Yankee</p>
+                    </div>
+
+                    <!-- Card 11 -->
+
+                    <div class="music-card" data-track-index="25">
+                        <div class="card-image-container">
+                            <img src="imgs_principales/RACK$$.png" alt="RACK$$">
+                            <button class="card-play-btn" aria-label="Reproducir">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <h3 class="card-title">RACK$$</h3>
+                        <p class="card-subtitle">Alejo</p>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- Sección 2: Álbumes -->
+            <section class="music-section albums-section" id="albums-section">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag">Hecho para ti</span>
+                        <h2>Álbumes</h2>
+                    </div>
+                    <a href="#" class="show-all">Mostrar todo</a>
+                </div>
+                
+                <div class="cards-grid">
+
+                    <div class="music-card album-card" data-album-index="5">
+                        <div class="card-image-container"><img src="imgs_principales/ADL.png" alt="Archivos Eladio"><button class="card-play-btn" aria-label="Abrir álbum" type="button"><span>▶</span></button></div>
+                        <h3 class="card-title">Archivos Eladio</h3><p class="card-subtitle">Eladio Carrion · 2026</p>
+                    </div>
+
+                    <div class="music-card album-card" data-album-index="0">
+                        <div class="card-image-container"><img src="imgs_principales/re.png" alt="La Ré Baby"><button class="card-play-btn" aria-label="Abrir álbum" type="button"><span>▶</span></button></div>
+                        <h3 class="card-title">La Ré Baby</h3><p class="card-subtitle">Remers · 2026</p>
+                    </div>
+
+                    <div class="music-card album-card" data-album-index="1">
+                        <div class="card-image-container"><img src="imgs_principales/OMAKASE.jpg" alt="OMAKASE"><button class="card-play-btn" aria-label="Abrir álbum" type="button"><span>▶</span></button></div>
+                        <h3 class="card-title">OMAKASE</h3><p class="card-subtitle">Alvaro Diaz · 2024</p>
+                    </div>
+
+                    <div class="music-card album-card" data-album-index="2">
+                        <div class="card-image-container"><img src="imgs_principales/PSMNE.jpg" alt="Por si mañana no estoy"><button class="card-play-btn" aria-label="Abrir álbum" type="button"><span>▶</span></button></div>
+                        <h3 class="card-title">Por si mañana no estoy</h3><p class="card-subtitle">Omar Courtz · 2025</p>
+                    </div>
+
+                    <div class="music-card album-card" data-album-index="3">
+                        <div class="card-image-container"><img src="imgs_principales/LM2.jpg" alt="Lyke Myke (DELUXE)"><button class="card-play-btn" aria-label="Abrir álbum" type="button"><span>▶</span></button></div>
+                        <h3 class="card-title">Lyke Myke (DELUXE)</h3><p class="card-subtitle">Myke Towers · 2025</p>
+                    </div>
+
+                    <div class="music-card album-card" data-album-index="4">
+                        <div class="card-image-container"><img src="imgs_principales/YHLQMDLG.jpg" alt="YHLQMDLG"><button class="card-play-btn" aria-label="Abrir álbum" type="button"><span>▶</span></button></div>
+                        <h3 class="card-title">YHLQMDLG</h3><p class="card-subtitle">Bad Bunny · 2020</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="album-view" id="album-view" hidden>
+                <button class="album-back-btn" id="album-back-btn" type="button">← Volver a álbumes</button>
+                <div class="album-hero">
+                    <img id="album-cover" src="imgs_principales/re.png" alt="Portada del álbum">
+                    <div class="album-heading"><span id="album-type">Álbum</span><h1 id="album-title">La Ré Baby</h1><p><strong id="album-artist">Remers</strong> · <span id="album-year">2026</span> · <span id="album-meta">10 canciones</span></p></div>
+                </div>
+                <div class="album-actions"><button class="album-play-btn" id="album-play-btn" type="button" aria-label="Reproducir álbum">▶</button><button class="album-action-btn" id="album-shuffle-btn" type="button" aria-label="Reproducir álbum en aleatorio">⤨</button><button class="album-action-btn" type="button" aria-label="Guardar álbum">♡</button><button class="album-action-btn" type="button" aria-label="Más opciones">•••</button></div>
+                <div class="album-track-header"><span>#</span><span>Título</span><span>Reproducciones</span><span>◷</span></div>
+                <div class="album-track-list" id="album-track-list"></div>
+            </section>
+        </main>
+
+        <!-- INFORMACION DE LA CANCION EN REPRODUCCION -->
+        <aside class="now-playing-panel" id="now-playing-panel" aria-live="polite">
+            <span class="now-playing-label">REPRODUCIENDO AHORA</span>
+            <img class="now-playing-cover" id="now-playing-cover" src="imgs_principales/playlist1.jpg" alt="Portada de la canción">
+            <div class="now-playing-details">
+                <div class="now-playing-title-row">
+                    <h2 id="now-playing-title">Nombre de la canción</h2>
+                    <button class="favorite-toggle-btn now-playing-favorite-btn" id="now-playing-favorite-btn" type="button" aria-label="Añadir canción a favoritas" aria-pressed="false" disabled>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.37 5.93.86-4.29 4.18 1.01 5.91L12 17.03l-5.3 2.79 1.01-5.91-4.29-4.18 5.93-.86z"/></svg>
+                    </button>
+                </div>
+                <p id="now-playing-artist">Nombre del artista</p>
+            </div>
+
+            <!-- INFORMACION EDITABLE DEL ARTISTA -->
+            <section class="artist-info-card">
+                <h3>Sobre el artista</h3>
+                <img id="artist-info-image" src="imgs_principales/playlist1.jpg" alt="Imagen del artista">
+                <div class="artist-info-content">
+                    <h4 id="artist-info-name">Nombre del artista</h4>
+                    <p id="artist-info-listeners">1M oyentes mensuales</p>
+                    <p id="artist-info-bio">Desde Granada, Andalucia</p>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- REPRODUCTOR DE MÚSICA (FOOTER PLAYER) -->
+    <footer class="player-footer">
+
+        <!-- Información de la canción actual -->
+        <div class="player-track">
+            <img src="imgs_principales/playlist1.jpg" alt="Portada de la canción" class="player-cover">
+            <div class="player-details">
+                <h4 class="player-title">Nombre de la Canción</h4>
+                <p class="player-artist">Nombre del Artista</p>
+            </div>
+            <button class="player-btn like-btn" id="favorite-current-btn" type="button" aria-label="Añadir canción a favoritas" aria-pressed="false" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3.5 2.65 5.37 5.93.86-4.29 4.18 1.01 5.91L12 17.03l-5.3 2.79 1.01-5.91-4.29-4.18 5.93-.86z"></path></svg>
+            </button>
+        </div>
+
+        <!-- Controles de reproducción -->
+        <div class="player-controls-container">
+            <div class="player-controls">
+                <button class="player-btn control-btn" id="shuffle-btn" aria-label="Aleatorio" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                </button>
+                <button class="player-btn control-btn" id="previous-btn" aria-label="Anterior" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line></svg>
+                </button>
+                <button class="player-btn play-btn" id="play-btn" aria-label="Reproducir" type="button">
+                    <svg id="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </button>
+                <button class="player-btn control-btn" id="next-btn" aria-label="Siguiente" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line></svg>
+                </button>
+                <button class="player-btn control-btn" id="repeat-btn" aria-label="Repetir" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                </button>
+            </div>
+
+            <div class="progress-bar-container">
+                <span class="time-display" id="current-time">0:00</span>
+                <div class="progress-bar-wrapper" id="progress-bar-wrapper">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <span class="time-display" id="duration">0:00</span>
+            </div>
+        </div>
+
+        <!-- Controles extra -->
+        <div class="player-extra-controls">
+            <button class="player-btn" aria-label="Cola de reproducción" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            </button>
+            <div class="volume-slider-container">
+                <button class="player-btn" id="volume-btn" aria-label="Silenciar" type="button">
+                    <svg id="volume-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+                <div class="volume-slider-wrapper" id="volume-slider-wrapper">
+                    <div class="volume-slider-fill" id="volume-slider-fill"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
